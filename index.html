@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>所谓“真相”</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">PSYCHOLOGICAL INTERROGATION / AI GAME PROTOTYPE</p>
+        <div class="hero-copy">
+          <h1>所谓“真相”</h1>
+          <p class="hero-text">
+            你是一名侦探。三名嫌疑人都可能在撒谎。真相不会被直接写在剧本里，它只会在压力、诱导和失误中泄漏出来。
+          </p>
+        </div>
+        <div class="case-card">
+          <p class="case-label">案件简报</p>
+          <h2>文物库房失窃案</h2>
+          <p id="case-summary">
+            凌晨 21:00 到 22:00 之间，市立博物馆的修复室丢失了一枚青铜印章。现场没有暴力破坏痕迹，说明作案者熟悉内部流程。
+          </p>
+          <div class="facts">
+            <span>线索 A：后门门禁在 21:17 被刷开</span>
+            <span>线索 B：值班记录被人改过一次</span>
+            <span>线索 C：有人在 21:40 听到玻璃盒开合声</span>
+          </div>
+          <div class="mode-bar">
+            <div>
+              <p class="case-label">驱动模式</p>
+              <strong id="engine-label">检测中</strong>
+            </div>
+            <button id="engine-toggle-btn" class="ghost-button" type="button">切换到 LLM</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="layout">
+        <aside class="suspects-panel">
+          <div class="panel-header">
+            <h3>嫌疑人</h3>
+            <button id="restart-btn" class="ghost-button" type="button">重开案件</button>
+          </div>
+          <div id="suspect-list" class="suspect-list"></div>
+          <div class="panel-block">
+            <h4>玩法提示</h4>
+            <ul>
+              <li>重复追问同一事实，容易逼出口供矛盾。</li>
+              <li>强势措辞会提高压力，但过高压力会诱发胡言乱语。</li>
+              <li>你要找的不是“谁说得最好”，而是谁最先露出结构性破绽。</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="interrogation-panel">
+          <div class="target-card">
+            <div>
+              <p class="case-label">当前审讯对象</p>
+              <h3 id="target-name">请选择一名嫌疑人</h3>
+              <p id="target-profile" class="target-profile">不同人格缺陷会影响他们撒谎和崩溃的方式。</p>
+            </div>
+            <div class="meters">
+              <div class="meter">
+                <span>压力值</span>
+                <strong id="pressure-value">0</strong>
+              </div>
+              <div class="meter">
+                <span>嫌疑度</span>
+                <strong id="suspicion-value">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="chat-log" class="chat-log">
+            <div class="message system">
+              <p>从左侧选中嫌疑人，开始审讯。你可以直接提问，也可以围绕时间、门禁、值班记录、玻璃盒声音这些点施压。</p>
+            </div>
+          </div>
+
+          <form id="question-form" class="question-box">
+            <label for="question-input">你的问题</label>
+            <textarea
+              id="question-input"
+              rows="3"
+              placeholder="例如：你 21:17 在哪里？你为什么改值班记录？"
+            ></textarea>
+            <div class="actions">
+              <button type="submit" class="primary-button">发问</button>
+              <button id="summary-btn" type="button" class="ghost-button">生成审讯摘要</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="notes-panel">
+          <div class="panel-block">
+            <h3>侦探笔记</h3>
+            <p id="notebook-status">暂未发现决定性矛盾。</p>
+          </div>
+          <div class="panel-block">
+            <h4>已记录口供</h4>
+            <div id="claim-list" class="claim-list"></div>
+          </div>
+          <div class="panel-block">
+            <h4>已发现破绽</h4>
+            <div id="contradiction-list" class="contradiction-list"></div>
+          </div>
+          <div class="panel-block verdict">
+            <h4>结案判断</h4>
+            <div id="verdict-options" class="verdict-options"></div>
+            <button id="solve-btn" class="primary-button wide" type="button">提交判断</button>
+            <p id="result-box" class="result-box"></p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
